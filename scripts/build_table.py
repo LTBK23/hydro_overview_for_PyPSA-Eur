@@ -14,7 +14,7 @@ How the recommended value is chosen (the first rule that gives a value is used):
     3. ENTSO-E PECD reservoir storage, if at least 0.05 TWh;
     4. the ENTSO-E figure quoted by Quaranta et al. 2024, if at least 0.05 TWh;
     5. the technical estimate of Quaranta et al. 2024;
-    6. the JRC plant sum (reservoir and mixed pumped plants).
+    6. the JRC plant sum (reservoir plants only).
     Then, except for manual choices: if the highest weekly stored energy reported to ENTSO-E is above
     the chosen value, the highest stored energy is used instead, because a reservoir can never hold
     more than its capacity.
@@ -46,10 +46,6 @@ COUNTRY_NAMES = {
     "MK": "North Macedonia", "NL": "Netherlands", "NO": "Norway", "PL": "Poland", "PT": "Portugal",
     "RO": "Romania", "RS": "Serbia", "SE": "Sweden", "SI": "Slovenia", "SK": "Slovakia", "XK": "Kosovo",
 }
-
-# A JRC pumped-storage plant counts as pure pumped storage (and is left out) if its pump capacity is at
-# least 90 % of its turbine capacity. Pumped plants below that are mixed plants with natural inflow and are kept.
-PURE_PUMPED_RATIO = 0.9
 
 # Rules 3 and 4 only use a source if its value is at least this large.
 MIN_SOURCE_TWH = 0.05
@@ -89,19 +85,18 @@ def load_quaranta() -> pd.DataFrame:
 
 
 def load_jrc() -> pd.DataFrame:
-    """JRC hydro-power-database, summed per country over reservoir (HDAM) and mixed pumped plants.
+    """JRC hydro-power-database, summed per country over the reservoir plants (type HDAM).
 
     Returns the storage (TWh) and the turbine capacity (GW) of the same plants.
+    Pumped-storage plants (type HPHS) are all left out and treated as pure pumped storage: JRC lacks
+    the pump capacity for many of them, so mixed and pure plants cannot be told apart reliably.
     """
     plants = pd.read_csv(RAW_DIR / "jrc-hydro-power-plant-database.csv")
     plants["country"] = plants["country_code"].replace({"EL": "GR", "UK": "GB"})
 
-    is_reservoir = plants["type"] == "HDAM"
-    is_pumped = plants["type"] == "HPHS"
-    is_pure_pumped = is_pumped & (plants["pumping_MW"] >= PURE_PUMPED_RATIO * plants["installed_capacity_MW"])
-    kept = plants[is_reservoir | (is_pumped & ~is_pure_pumped)]
+    reservoir_plants = plants[plants["type"] == "HDAM"]
 
-    per_country = kept.groupby("country")
+    per_country = reservoir_plants.groupby("country")
     return pd.DataFrame({
         "storage_TWh": per_country["storage_capacity_MWh"].sum() / 1e6,
         "turbine_GW": per_country["installed_capacity_MW"].sum() / 1e3,

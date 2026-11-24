@@ -1,6 +1,9 @@
 # ENTSO-E token
 .env
 
+# ENTSO-E download cache, one file per area and year (scripts/retrieve.py --entsoe)
+cache/
+
 # dry-run downloads (python scripts/retrieve.py --out-dir dryrun)
 dryrun/
 
