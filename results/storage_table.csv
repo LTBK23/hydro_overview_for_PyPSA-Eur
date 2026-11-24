@@ -1,0 +1,35 @@
+country,name,pypsa_eur_file_TWh,pypsa_eur_used_TWh,national_TWh,national_source,national_url,pecd_reservoir_TWh,entsoe_highest_stored_TWh,quaranta_entsoe_TWh,quaranta_technical_TWh,jrc_plants_TWh,jrc_reservoir_GW,recommended_TWh,basis,file_over_recommended
+AL,Albania,,,,,,1.45,1.522,,,0.062,1.676,1.522,highest stored (above ENTSO-E PECD),
+AT,Austria,3.2,3.2,3.266,"E-Control, Statistikbroschüre 2025, p. 10",https://www.e-control.at/documents/1785851/1811582/E-Control-Statistikbroschuere-2025-barrierefrei.pdf,0.762,2.001,2.0,0.552,1.825,7.243,3.266,national operator,0.98
+BA,Bosnia and Herzegovina,2.5,2.5,,,,1.669,,,,0.0,1.57,1.669,ENTSO-E PECD,1.498
+BE,Belgium,0.0,0.2,,,,0.0,,,0.013,0.0,0.013,0.013,Quaranta et al. technical,0.0
+BG,Bulgaria,4.0,4.0,,,,0.843,2.241,2.2,1.177,0.041,2.899,2.241,highest stored (above ENTSO-E PECD),1.785
+CH,Switzerland,8.4,8.4,8.895,BFE weekly report on reservoir content,https://pubdb.bfe.admin.ch/de/publication/download/12445,8.155,7.6,,,2.18,12.453,8.895,national operator,0.944
+CZ,Czechia,1.5,1.5,,,,0.002,,,0.202,0.0,1.404,0.202,Quaranta et al. technical,7.426
+DE,Germany,0.3,0.3,,,,0.258,,,0.081,0.019,4.875,0.258,ENTSO-E PECD,1.163
+DK,Denmark,0.0,0.2,,,,,,,,,,,no reference,
+EE,Estonia,0.0,0.2,,,,,,,,,,,no reference,
+ES,Spain,18.4,18.4,18.526,REE hydroelectric reserves (annual + hyperannual reservoirs),https://apidatos.ree.es/en/datos/generacion/reservas-hidroelectricas?start_date=2025-01-01T00:00&end_date=2025-12-31T23:59&time_trunc=month,11.84,15.495,13.674,9.932,4.878,12.175,18.526,national operator,0.993
+FI,Finland,5.5,5.5,5.5,"Energiavirasto, Sähkön toimitusvarmuus vuonna 2024, p. 7",https://energiavirasto.fi/documents/11120570/199565096/S%C3%A4hk%C3%B6n+toimitusvarmuus+vuonna+2024.pdf/8055dc33-bda9-6fef-9210-779360d409f3/S%C3%A4hk%C3%B6n+toimitusvarmuus+vuonna+2024.pdf,5.53,4.512,4.512,0.689,0.0,1.345,5.5,national operator,1.0
+FR,France,9.8,9.8,3.591,RTE hydraulic stock,https://www.services-rte.com/en/view-data-published-by-rte/hydraulic-stock.html,10.0,3.179,3.105,2.41,2.169,12.654,3.591,national operator,2.729
+GB,United Kingdom,0.0,0.2,0.9,British Hydropower Association manifesto 2024,https://british-hydro.org/wp-content/uploads/2024/01/BHA-Manifesto-1.pdf,0.0,,,,0.0,0.524,0.9,industry association,0.0
+GR,Greece,2.3,2.3,,,,3.5,3.06,3.06,0.639,1.855,2.586,3.5,ENTSO-E PECD,0.657
+HR,Croatia,2.8,2.8,,,,2.046,1.404,1.404,0.551,0.015,1.846,1.404,highest stored,1.994
+HU,Hungary,0.1,0.2,,,,0.0,,,0.009,0.0,0.028,0.009,Quaranta et al. technical,11.111
+IE,Ireland,0.0,0.2,,,,0.0,,,0.013,0.0,0.001,0.013,Quaranta et al. technical,0.0
+IT,Italy,7.9,7.9,,,,5.649,4.409,4.409,2.077,3.339,10.03,6.526,national share,1.21
+LT,Lithuania,0.2,0.2,,,,0.0,0.012,0.012,0.019,0.0,0.101,0.019,Quaranta et al. technical,10.526
+LU,Luxembourg,0.0,0.2,,,,0.0,,,0.007,,,0.007,Quaranta et al. technical,0.0
+LV,Latvia,1.8,1.8,,,,0.016,0.011,0.011,0.038,0.046,0.884,0.038,Quaranta et al. technical,47.368
+ME,Montenegro,,,,,,1.778,0.505,,,0.003,0.363,1.778,ENTSO-E PECD,
+MK,North Macedonia,,,,,,1.188,0.47,,,0.0,0.533,1.188,ENTSO-E PECD,
+NL,Netherlands,0.0,0.2,,,,0.0,,,,,,,no reference,
+NO,Norway,84.4,84.4,87.438,NVE reservoir statistics,https://www.nve.no/energi/analyser-og-statistikk/magasinstatistikk/,0.0,83.251,,,87.257,32.953,87.438,national operator,0.965
+PL,Poland,1.6,1.6,,,,0.001,,,0.065,0.01,1.402,0.065,Quaranta et al. technical,24.615
+PT,Portugal,2.6,2.6,3.267,REN weekly information on the electricity system,https://datahub.ren.pt/media/bksou55z/ren-informação-semanal-do-sistema-eletroprodutor_2026_03.pdf,1.187,3.116,2.898,0.437,1.314,4.272,3.267,national operator,0.796
+RO,Romania,12.1,12.1,,,,2.142,2.85,2.85,1.019,0.0,5.303,2.85,highest stored (above ENTSO-E PECD),4.246
+RS,Serbia,0.0,0.2,,,,0.646,0.651,,,0.646,1.875,0.646,ENTSO-E PECD,0.0
+SE,Sweden,33.8,33.8,33.7,Energiföretagen weekly reservoir report,https://www.energiforetagen.se/4a5642/globalassets/energiforetagen/statistik/kraftlaget/aktuellt-magasinslage-sverige-veckorapport.pdf,33.247,30.694,30.694,4.968,0.0,11.702,33.7,national operator,1.003
+SI,Slovenia,2.2,2.2,,,,0.0,0.003,0.003,0.003,0.0,0.602,0.003,Quaranta et al. technical,733.333
+SK,Slovakia,2.2,2.2,,,,0.0,,,0.046,0.0,1.826,0.046,Quaranta et al. technical,47.826
+XK,Kosovo,,,,,,,,,,0.0,0.035,,no reference,

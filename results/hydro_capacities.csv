@@ -1,0 +1,36 @@
+# E_store[TWh]: recommended values from the hydro-storage-pypsa-eur folder (see E_store_source).
+# The other columns are unchanged from PyPSA-Eur data/hydro_capacities.csv
+Country,p_nom_discharge[GW],p_nom_store[GW],E_store[TWh],InflowHourlyAvg[GWh],E_store_source
+AT,13.08,3.8,3.266,4.02,"E-Control, Statistikbroschüre 2025, p. 10 https://www.e-control.at/documents/1785851/1811582/E-Control-Statistikbroschuere-2025-barrierefrei.pdf"
+BE,1.42,1.31,0.013,0.04,"Quaranta et al. 2024, technical estimate https://doi.org/10.1016/j.est.2024.114431"
+BA,2.05,0.62,1.669,0.71,"ENTSO-E PECD hydro capacities, reservoir https://zenodo.org/records/3985078"
+BG,3.13,0.86,2.241,0.53,"highest weekly stored energy, ENTSO-E Transparency 16.1.D https://transparency.entsoe.eu/generation/r2/waterReservoirsAndHydroStoragePlants/show"
+HR,2,0.61,1.404,0.57,"highest weekly stored energy, ENTSO-E Transparency 16.1.D https://transparency.entsoe.eu/generation/r2/waterReservoirsAndHydroStoragePlants/show"
+CZ,2.21,0.68,0.202,0.24,"Quaranta et al. 2024, technical estimate https://doi.org/10.1016/j.est.2024.114431"
+DK,0.01,0,0,0,unchanged: no source has a value for this country
+EE,0.01,0,0,0,unchanged: no source has a value for this country
+FI,3.2,0,5.5,1.59,"Energiavirasto, Sähkön toimitusvarmuus vuonna 2024, p. 7 https://energiavirasto.fi/documents/11120570/199565096/S%C3%A4hk%C3%B6n+toimitusvarmuus+vuonna+2024.pdf/8055dc33-bda9-6fef-9210-779360d409f3/S%C3%A4hk%C3%B6n+toimitusvarmuus+vuonna+2024.pdf"
+FR,25.37,6.99,3.591,7.82,RTE hydraulic stock https://www.services-rte.com/en/view-data-published-by-rte/hydraulic-stock.html
+DE,11.26,6.8,0.258,1.93,"ENTSO-E PECD hydro capacities, reservoir https://zenodo.org/records/3985078"
+GB,4.43,2.74,0.9,0.46,British Hydropower Association manifesto 2024 https://british-hydro.org/wp-content/uploads/2024/01/BHA-Manifesto-1.pdf
+GR,3.24,0.7,3.5,0.26,"ENTSO-E PECD hydro capacities, reservoir https://zenodo.org/records/3985078"
+HU,0.06,0,0.009,0.02,"Quaranta et al. 2024, technical estimate https://doi.org/10.1016/j.est.2024.114431"
+IE,0.53,0.29,0.013,0.08,"Quaranta et al. 2024, technical estimate https://doi.org/10.1016/j.est.2024.114431"
+IT,21.88,7.55,6.526,5.19,ENTSO-E stored energy divided by the Terna filling percentage on the same date
+LV,1.58,0,0.038,0.3,"Quaranta et al. 2024, technical estimate https://doi.org/10.1016/j.est.2024.114431"
+LT,0.88,0.76,0.019,0.05,"Quaranta et al. 2024, technical estimate https://doi.org/10.1016/j.est.2024.114431"
+LU,1.13,1.29,0.007,0,"Quaranta et al. 2024, technical estimate https://doi.org/10.1016/j.est.2024.114431"
+NL,0.04,0,0,0.01,unchanged: no source has a value for this country
+NO,30.51,1.35,87.438,14,NVE reservoir statistics https://www.nve.no/energi/analyser-og-statistikk/magasinstatistikk/
+PL,2.35,1.4,0.065,0.23,"Quaranta et al. 2024, technical estimate https://doi.org/10.1016/j.est.2024.114431"
+PT,5.72,1.03,3.267,1.37,REN weekly information on the electricity system https://datahub.ren.pt/media/bksou55z/ren-informação-semanal-do-sistema-eletroprodutor_2026_03.pdf
+RO,6.55,0.09,2.85,1.95,"highest weekly stored energy, ENTSO-E Transparency 16.1.D https://transparency.entsoe.eu/generation/r2/waterReservoirsAndHydroStoragePlants/show"
+RS,2.14,0.61,0.646,1.18,"ENTSO-E PECD hydro capacities, reservoir https://zenodo.org/records/3985078"
+SK,2.52,0.92,0.046,0.49,"Quaranta et al. 2024, technical estimate https://doi.org/10.1016/j.est.2024.114431"
+SI,1.25,0.18,0.003,0.36,"Quaranta et al. 2024, technical estimate https://doi.org/10.1016/j.est.2024.114431"
+ES,18.55,2.75,18.526,2.61,REE hydroelectric reserves (annual + hyperannual reservoirs) https://apidatos.ree.es/en/datos/generacion/reservas-hidroelectricas?start_date=2025-01-01T00:00&end_date=2025-12-31T23:59&time_trunc=month
+SE,16.41,0.1,33.7,7.8,Energiföretagen weekly reservoir report https://www.energiforetagen.se/4a5642/globalassets/energiforetagen/statistik/kraftlaget/aktuellt-magasinslage-sverige-veckorapport.pdf
+CH,13.3,4.03,8.895,4.29,BFE weekly report on reservoir content https://pubdb.bfe.admin.ch/de/publication/download/12445
+AL,-,-,1.522,-,"highest weekly stored energy, ENTSO-E Transparency 16.1.D https://transparency.entsoe.eu/generation/r2/waterReservoirsAndHydroStoragePlants/show"
+ME,-,-,1.778,-,"ENTSO-E PECD hydro capacities, reservoir https://zenodo.org/records/3985078"
+MK,-,-,1.188,-,"ENTSO-E PECD hydro capacities, reservoir https://zenodo.org/records/3985078"

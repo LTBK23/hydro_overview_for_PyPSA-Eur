@@ -1,5 +1,8 @@
 # ENTSO-E token
 .env
 
+# dry-run downloads (python scripts/retrieve.py --out-dir dryrun)
+dryrun/
+
 .ipynb_checkpoints/
 __pycache__/

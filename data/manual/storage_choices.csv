@@ -1,0 +1,3 @@
+country,storage_TWh,basis,note
+IT,6.5263,national share,"Terna publishes a filling percentage but no capacity. Capacity = ENTSO-E stored energy / Terna filling percentage on the same date (filling-level analysis, Nov 2026)."
+HR,1.404,highest stored,"Highest weekly stored energy in the ENTSO-E series, chosen in the filling-level analysis over PECD (2.05 TWh). A lower bound of the real capacity."
