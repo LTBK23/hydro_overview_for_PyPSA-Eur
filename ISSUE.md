@@ -18,7 +18,7 @@ Reservoir energy storage (TWh per country, reservoir plus mixed/open-loop pumped
 | Quaranta et al. ([2024](https://doi.org/10.1016/j.est.2024.114431)) | Technical estimate per country | Used only for small hydro countries; excludes cascades, so a lower bound |
 | JRC hydro-power-database | Plant-level `storage_capacity_MWh` of reservoir plants (pumped-storage plants are left out, because the pump capacity is missing for many of them, so mixed and pure plants cannot be told apart) | Shown for comparison; never used where anything else exists |
 
-Decision order per country: national figure → ENTSO-E PECD reservoir (≥ 0.05 TWh) → Quaranta et al. → JRC sum, then raised to the highest ENTSO-E weekly stored energy if that is higher. Two manual choices: IT is derived from ENTSO-E stored energy divided by the Terna filling percentage (no national capacity figure is published), HR uses the highest weekly stored energy (1.40 TWh) instead of PECD (2.05 TWh), a conservative choice that is a lower bound.
+Decision order per country: national figure → ENTSO-E PECD reservoir (≥ 0.05 TWh) → Quaranta et al. → JRC sum, then raised to the highest ENTSO-E weekly stored energy if that is higher. Two manual choices: IT is derived from ENTSO-E stored energy divided by the filling percentage in the [Terna monthly report](https://www.rinnovabili.it/wp-content/uploads/2026/01/Rapporto_mensile_dicembre_25_8de58e4159b881a.pdf) (34.1 % in December 2025 and 46.0 % in December 2024; no national capacity figure is published), HR uses the highest weekly stored energy (1.40 TWh) instead of PECD (2.05 TWh), a conservative choice that is a lower bound.
 
 ## Main findings
 

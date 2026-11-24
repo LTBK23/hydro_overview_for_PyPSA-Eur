@@ -9,7 +9,7 @@ CZ,Czechia,1.5,1.5,,,,0.002,,,0.202,0.0,0.711,0.202,Quaranta et al. technical,7.
 DE,Germany,0.3,0.3,,,,0.258,,,0.081,0.0,0.19,0.258,ENTSO-E PECD,1.163
 DK,Denmark,0.0,0.2,,,,,,,,,,,no reference,
 EE,Estonia,0.0,0.2,,,,,,,,,,,no reference,
-ES,Spain,18.4,18.4,18.526,REE hydroelectric reserves (annual + hyperannual reservoirs),https://apidatos.ree.es/en/datos/generacion/reservas-hidroelectricas?start_date=2025-01-01T00:00&end_date=2025-12-31T23:59&time_trunc=month,11.84,15.495,13.674,9.932,4.098,8.369,18.526,national operator,0.993
+ES,Spain,18.4,18.4,18.526,REE hydroelectric reserves (annual + hyperannual reservoirs),https://apidatos.ree.es/en/datos/generacion/reservas-hidroelectricas?start_date=2026-01-01T00:00&end_date=2026-12-31T23:59&time_trunc=month,11.84,15.495,13.674,9.932,4.098,8.369,18.526,national operator,0.993
 FI,Finland,5.5,5.5,5.5,"Energiavirasto, Sähkön toimitusvarmuus vuonna 2024, p. 7",https://energiavirasto.fi/documents/11120570/199565096/S%C3%A4hk%C3%B6n+toimitusvarmuus+vuonna+2024.pdf/8055dc33-bda9-6fef-9210-779360d409f3/S%C3%A4hk%C3%B6n+toimitusvarmuus+vuonna+2024.pdf,5.53,4.512,4.512,0.689,0.0,1.345,5.5,national operator,1.0
 FR,France,9.8,9.8,3.591,RTE hydraulic stock,https://www.services-rte.com/en/view-data-published-by-rte/hydraulic-stock.html,10.0,3.179,3.105,2.41,2.126,8.635,3.591,national operator,2.729
 GB,United Kingdom,0.0,0.2,0.9,British Hydropower Association manifesto 2024,https://british-hydro.org/wp-content/uploads/2024/01/BHA-Manifesto-1.pdf,0.0,,,,0.0,0.524,0.9,industry association,0.0
@@ -17,7 +17,7 @@ GR,Greece,2.3,2.3,,,,3.5,3.06,3.06,0.639,1.855,2.586,3.5,ENTSO-E PECD,0.657
 HR,Croatia,2.8,2.8,,,,2.046,1.404,1.404,0.551,0.0,1.328,1.404,highest stored,1.994
 HU,Hungary,0.1,0.2,,,,0.0,,,0.009,0.0,0.028,0.009,Quaranta et al. technical,11.111
 IE,Ireland,0.0,0.2,,,,0.0,,,0.013,0.0,0.001,0.013,Quaranta et al. technical,0.0
-IT,Italy,7.9,7.9,,,,5.649,4.409,4.409,2.077,3.092,6.565,6.526,national share,1.21
+IT,Italy,7.9,7.9,,,,5.649,4.409,4.409,2.077,3.092,6.565,6.526,national share,1.211
 LT,Lithuania,0.2,0.2,,,,0.0,0.012,0.012,0.019,0.0,0.101,0.019,Quaranta et al. technical,10.526
 LU,Luxembourg,0.0,0.2,,,,0.0,,,0.007,,,0.007,Quaranta et al. technical,0.0
 LV,Latvia,1.8,1.8,,,,0.016,0.011,0.011,0.038,0.046,0.884,0.038,Quaranta et al. technical,47.368

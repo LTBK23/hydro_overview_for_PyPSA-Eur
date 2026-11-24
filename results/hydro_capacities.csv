@@ -16,7 +16,7 @@ GB,4.43,2.74,0.9,0.46,British Hydropower Association manifesto 2024 https://brit
 GR,3.24,0.7,3.5,0.26,"ENTSO-E PECD hydro capacities, reservoir https://zenodo.org/records/3985078"
 HU,0.06,0,0.009,0.02,"Quaranta et al. 2024, technical estimate https://doi.org/10.1016/j.est.2024.114431"
 IE,0.53,0.29,0.013,0.08,"Quaranta et al. 2024, technical estimate https://doi.org/10.1016/j.est.2024.114431"
-IT,21.88,7.55,6.526,5.19,ENTSO-E stored energy divided by the Terna filling percentage on the same date
+IT,21.88,7.55,6.526,5.19,"ENTSO-E stored energy divided by the Terna filling percentage, Terna Rapporto Mensile Dicembre 2025 p. 17 https://www.rinnovabili.it/wp-content/uploads/2026/01/Rapporto_mensile_dicembre_25_8de58e4159b881a.pdf (see data/manual/storage_choices.csv)"
 LV,1.58,0,0.038,0.3,"Quaranta et al. 2024, technical estimate https://doi.org/10.1016/j.est.2024.114431"
 LT,0.88,0.76,0.019,0.05,"Quaranta et al. 2024, technical estimate https://doi.org/10.1016/j.est.2024.114431"
 LU,1.13,1.29,0.007,0,"Quaranta et al. 2024, technical estimate https://doi.org/10.1016/j.est.2024.114431"
@@ -28,7 +28,7 @@ RO,6.55,0.09,2.85,1.95,"highest weekly stored energy, ENTSO-E Transparency 16.1.
 RS,2.14,0.61,0.646,1.18,"ENTSO-E PECD hydro capacities, reservoir https://zenodo.org/records/3985078"
 SK,2.52,0.92,0.046,0.49,"Quaranta et al. 2024, technical estimate https://doi.org/10.1016/j.est.2024.114431"
 SI,1.25,0.18,0.003,0.36,"Quaranta et al. 2024, technical estimate https://doi.org/10.1016/j.est.2024.114431"
-ES,18.55,2.75,18.526,2.61,REE hydroelectric reserves (annual + hyperannual reservoirs) https://apidatos.ree.es/en/datos/generacion/reservas-hidroelectricas?start_date=2025-01-01T00:00&end_date=2025-12-31T23:59&time_trunc=month
+ES,18.55,2.75,18.526,2.61,REE hydroelectric reserves (annual + hyperannual reservoirs) https://apidatos.ree.es/en/datos/generacion/reservas-hidroelectricas?start_date=2026-01-01T00:00&end_date=2026-12-31T23:59&time_trunc=month
 SE,16.41,0.1,33.7,7.8,Energiföretagen weekly reservoir report https://www.energiforetagen.se/4a5642/globalassets/energiforetagen/statistik/kraftlaget/aktuellt-magasinslage-sverige-veckorapport.pdf
 CH,13.3,4.03,8.895,4.29,BFE weekly report on reservoir content https://pubdb.bfe.admin.ch/de/publication/download/12445
 AL,-,-,1.522,-,"highest weekly stored energy, ENTSO-E Transparency 16.1.D https://transparency.entsoe.eu/generation/r2/waterReservoirsAndHydroStoragePlants/show"
