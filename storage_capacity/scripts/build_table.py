@@ -225,7 +225,10 @@ def write_updated_pypsa_eur_file(table: pd.DataFrame):
 
     out_file = RESULTS_DIR / "hydro_capacities.csv"
     with open(out_file, "w") as f:
-        f.write("# E_store[TWh]: recommended values from the hydro-storage-pypsa-eur folder (see E_store_source).\n")
+        f.write(
+            "# E_store[TWh]: recommended values (see E_store_source), from "
+            "https://github.com/LTBK23/hydro_overview_for_PyPSA-Eur/tree/v1.0/storage_capacity\n"
+        )
         f.write("# The other columns are unchanged from PyPSA-Eur data/hydro_capacities.csv, commit 109fec0.\n")
         file.to_csv(f)
 

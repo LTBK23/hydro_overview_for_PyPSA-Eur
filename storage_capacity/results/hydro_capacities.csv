@@ -1,4 +1,4 @@
-# E_store[TWh]: recommended values from the hydro-storage-pypsa-eur folder (see E_store_source).
+# E_store[TWh]: recommended values (see E_store_source), from https://github.com/LTBK23/hydro_overview_for_PyPSA-Eur/tree/v1.0/storage_capacity
 # The other columns are unchanged from PyPSA-Eur data/hydro_capacities.csv, commit 109fec0.
 Country,p_nom_discharge[GW],p_nom_store[GW],E_store[TWh],InflowHourlyAvg[GWh],E_store_source
 AT,13.08,3.8,3.266,4.02,"E-Control, Statistikbroschüre 2025, p. 10 https://www.e-control.at/documents/1785851/1811582/E-Control-Statistikbroschuere-2025-barrierefrei.pdf"
