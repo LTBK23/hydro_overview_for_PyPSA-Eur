@@ -9,3 +9,7 @@ dryrun/
 
 .ipynb_checkpoints/
 __pycache__/
+
+# drafts of issue, PR and comment texts (kept locally, not part of the analysis)
+drafts/
+ISSUE.md

@@ -1,0 +1,35 @@
+country,name,status,source,capacity_TWh,capacity_basis,pypsa_eur_file_TWh,reason
+NO,Norway,included,NVE,87.4376,national,84.4000,
+SE,Sweden,included,Energy-Charts (ENTSO-E),33.7000,national,33.8000,
+ES,Spain,included,REE,18.5256,national,18.4000,
+RO,Romania,included,Energy-Charts (ENTSO-E),2.8500,peak,12.1000,
+FR,France,included,Energy-Charts (ENTSO-E),3.5910,national,9.8000,
+CH,Switzerland,included,BFE,8.8950,national,8.4000,
+IT,Italy,included,Energy-Charts (ENTSO-E),6.5263,national share,7.9000,
+FI,Finland,included,Energy-Charts (ENTSO-E),5.5000,national,5.5000,
+BG,Bulgaria,included,Energy-Charts (ENTSO-E),2.2410,peak,4.0000,
+AT,Austria,included,Energy-Charts (ENTSO-E),2.6649,national share,3.2000,
+HR,Croatia,included,Energy-Charts (ENTSO-E),1.4040,peak,2.8000,
+PT,Portugal,included,Energy-Charts (ENTSO-E),3.2667,national,2.6000,
+BA,Bosnia and Herzegovina,unavailable,,,,2.5000,not published
+GR,Greece,included,Energy-Charts (ENTSO-E),3.5000,ENTSO-E,2.3000,
+SI,Slovenia,excluded,,,,2.2000,only 0.00 TWh reported at most
+SK,Slovakia,unavailable,,,,2.2000,not published
+LV,Latvia,excluded,,,,1.8000,only 0.01 TWh reported at most
+PL,Poland,unavailable,,,,1.6000,not published
+CZ,Czechia,unavailable,,,,1.5000,not published
+DE,Germany,included,Energy-Charts (ENTSO-E),0.6350,peak,0.3000,
+LT,Lithuania,excluded,,,,0.2000,only 0.01 TWh reported at most
+HU,Hungary,unavailable,,,,0.1000,not published
+BE,Belgium,unavailable,,,,0.0000,not published
+DK,Denmark,unavailable,,,,0.0000,not published
+EE,Estonia,unavailable,,,,0.0000,not published
+GB,United Kingdom,unavailable,,,,0.0000,not published
+IE,Ireland,unavailable,,,,0.0000,not published
+LU,Luxembourg,unavailable,,,,0.0000,not published
+NL,Netherlands,unavailable,,,,0.0000,not published
+RS,Serbia,included,Energy-Charts (ENTSO-E),0.6510,peak,0.0000,
+AL,Albania,excluded,,,,,only 2.9 years of data
+ME,Montenegro,excluded,,,,,implausible jumps between weeks
+MK,North Macedonia,excluded,,,,,only 4.1 years of data
+XK,Kosovo,unavailable,,,,,not published
