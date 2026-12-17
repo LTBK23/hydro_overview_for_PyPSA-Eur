@@ -21,8 +21,8 @@ IT,Italy,7.9,7.9,,,,5.649,4.409,4.409,2.077,3.092,6.565,6.526,national share,1.2
 LT,Lithuania,0.2,0.2,,,,0.0,0.012,0.012,0.019,0.0,0.101,0.019,Quaranta et al. technical,10.526
 LU,Luxembourg,0.0,0.2,,,,0.0,,,0.007,,,0.007,Quaranta et al. technical,0.0
 LV,Latvia,1.8,1.8,,,,0.016,0.011,0.011,0.038,0.046,0.884,0.038,Quaranta et al. technical,47.368
-ME,Montenegro,,,,,,1.778,0.505,,,0.003,0.363,1.778,ENTSO-E PECD,
-MK,North Macedonia,,,,,,1.188,0.47,,,0.0,0.533,1.188,ENTSO-E PECD,
+ME,Montenegro,,,,,,1.778,0.505,,,0.003,0.363,0.505,highest stored,
+MK,North Macedonia,,,,,,1.188,0.47,,,0.0,0.533,0.594,national share,
 NL,Netherlands,0.0,0.2,,,,0.0,,,,,,,no reference,
 NO,Norway,84.4,84.4,87.438,NVE reservoir statistics,https://www.nve.no/energi/analyser-og-statistikk/magasinstatistikk/,0.0,83.251,,,82.266,31.609,87.438,national operator,0.965
 PL,Poland,1.6,1.6,,,,0.001,,,0.065,0.001,0.413,0.065,Quaranta et al. technical,24.615

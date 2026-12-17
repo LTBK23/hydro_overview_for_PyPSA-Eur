@@ -178,9 +178,13 @@ SOURCE_BY_BASIS = {
     "JRC plant sum": "JRC hydro-power-database https://github.com/energy-modelling-toolkit/hydro-power-database",
     "highest stored": "highest weekly stored energy, ENTSO-E Transparency 16.1.D "
                       "https://transparency.entsoe.eu/generation/r2/waterReservoirsAndHydroStoragePlants/show",
-    "national share": "ENTSO-E stored energy divided by the Terna filling percentage, Terna Rapporto Mensile "
-                      "Dicembre 2025 p. 17 https://download.terna.it/terna/"
-                      "Rapporto_mensile_dicembre_25_8de58e4159b881a.pdf",
+}
+# Source text of the countries whose capacity is ENTSO-E stored energy divided by a national filling percentage
+NATIONAL_SHARE_SOURCE = {
+    "IT": "ENTSO-E stored energy divided by the Terna filling percentage, Terna Rapporto Mensile "
+          "Dicembre 2025 p. 17 https://download.terna.it/terna/Rapporto_mensile_dicembre_25_8de58e4159b881a.pdf",
+    "MK": "ENTSO-E stored energy divided by the ESM filling percentage, ESM data reported by Serbia Energy, "
+          "6 November 2025 https://serbia-energy.eu/north-macedonia-faces-critically-low-hydropower-reserves-amid-prolonged-drought/",
 }
 
 
@@ -191,6 +195,8 @@ def source_text(row: pd.Series) -> str:
         return f"{row['national_source']} {row['national_url']}"
     if basis.startswith("highest stored"):  # also 'highest stored (above ...)'
         return SOURCE_BY_BASIS["highest stored"]
+    if basis == "national share":
+        return NATIONAL_SHARE_SOURCE[row.name]  # rows are indexed by country
     return SOURCE_BY_BASIS[basis]
 
 
@@ -227,7 +233,7 @@ def write_updated_pypsa_eur_file(table: pd.DataFrame):
     with open(out_file, "w") as f:
         f.write(
             "# E_store[TWh]: recommended values (see E_store_source), from "
-            "https://github.com/LTBK23/hydro_overview_for_PyPSA-Eur/tree/v1.2/storage_capacity\n"
+            "https://github.com/LTBK23/hydro_overview_for_PyPSA-Eur/tree/v1.3/storage_capacity\n"
         )
         f.write("# The other columns are unchanged from PyPSA-Eur data/hydro_capacities.csv, commit 109fec0.\n")
         file.to_csv(f)

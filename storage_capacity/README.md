@@ -43,7 +43,9 @@ The notebook runs `scripts/build_table.py`, which writes `results/storage_table.
 For each country the first of these that has a value is used (the rules are in [`scripts/build_table.py`](scripts/build_table.py)):
 
 1. a figure published by the national operator or statistics office, or by an industry association (GB). For ES, REE publishes the stored energy and the filling share each month, so the capacity is stored ÷ share ([`scripts/national_calculations.py`](scripts/national_calculations.py));
-2. a documented manual choice: IT, where [Terna](<https://download.terna.it/terna/Rapporto_mensile_dicembre_25_8de58e4159b881a.pdf>) publishes only the filling percentage, so the capacity is the ENTSO-E stored energy ÷ that percentage (34.1 % at the end of 2025 and 46.0 % at the end of 2024 give 6.53 TWh, see [`scripts/national_calculations.py`](scripts/national_calculations.py)), and HR (highest stored energy);
+2. a documented manual choice ([`data/manual/storage_choices.csv`](data/manual/storage_choices.csv)):
+    - IT and MK, where the operator publishes only the filling percentage, so the capacity is the ENTSO-E stored energy ÷ that percentage (see [`scripts/national_calculations.py`](scripts/national_calculations.py)). IT: [Terna](<https://download.terna.it/terna/Rapporto_mensile_dicembre_25_8de58e4159b881a.pdf>), 34.1 % at the end of 2025 and 46.0 % at the end of 2024 give 6.53 TWh. MK: [ESM](<https://serbia-energy.eu/north-macedonia-faces-critically-low-hydropower-reserves-amid-prolonged-drought/>), 21 % on 6 November 2025 gives 0.59 TWh; ENTSO-E's stored energy that week (0.125 TWh) equals ESM's own figure (124 GWh).
+    - HR and ME, where ENTSO-E PECD (2.05 and 1.78 TWh) is 1.5 and 3.5 times the highest weekly stored energy ever reported to ENTSO-E, so that highest week is used (1.40 and 0.51 TWh), a lower bound of the capacity. For ME, EPCG's figures support it: [275 GWh for HPP Piva](<https://epcg-bg.com/wp-content/uploads/2023/11/EPCG-Prezentacija-Web-ENG.pdf>), and about [160 GWh in the reservoirs of HPP Perućica at levels over 80 %](<https://montenegrobusiness.eu/montenegros-epcg-secures-75-of-power-needs-during-pljevlja-thermal-power-plant-shutdown/>).
 3. ENTSO-E PECD reservoir storage, if at least 0.05 TWh;
 4. the ENTSO-E figure quoted by Quaranta et al. 2024, if at least 0.05 TWh;
 5. the technical estimate of Quaranta et al. 2024;
@@ -78,13 +80,13 @@ All values in TWh. Links go to the source document; the full table is in [the no
 | AT | Austria | 3.200 | 3.266 | national operator | 3.266 | [E-Control, Statistikbroschüre 2025, p. 10](<https://www.e-control.at/documents/1785851/1811582/E-Control-Statistikbroschuere-2025-barrierefrei.pdf>) | 0.762 | 2.001 | 0.552 | 1.545 |
 | RO | Romania | 12.100 | 2.850 | [highest stored (above ENTSO-E PECD)](<https://transparency.entsoe.eu/generation/r2/waterReservoirsAndHydroStoragePlants/show>) | – |  | 2.142 | 2.850 | 1.019 | 0.000 |
 | BG | Bulgaria | 4.000 | 2.241 | [highest stored (above ENTSO-E PECD)](<https://transparency.entsoe.eu/generation/r2/waterReservoirsAndHydroStoragePlants/show>) | – |  | 0.843 | 2.241 | 1.177 | 0.000 |
-| ME | Montenegro | – | 1.778 | [ENTSO-E PECD](<https://zenodo.org/records/3985078>) | – |  | 1.778 | 0.505 | – | 0.003 |
 | BA | Bosnia and Herzegovina | 2.500 | 1.669 | [ENTSO-E PECD](<https://zenodo.org/records/3985078>) | – |  | 1.669 | – | – | 0.000 |
 | AL | Albania | – | 1.522 | [highest stored (above ENTSO-E PECD)](<https://transparency.entsoe.eu/generation/r2/waterReservoirsAndHydroStoragePlants/show>) | – |  | 1.450 | 1.522 | – | 0.062 |
 | HR | Croatia | 2.800 | 1.404 | [highest stored](<https://transparency.entsoe.eu/generation/r2/waterReservoirsAndHydroStoragePlants/show>) | – |  | 2.046 | 1.404 | 0.551 | 0.000 |
-| MK | North Macedonia | – | 1.188 | [ENTSO-E PECD](<https://zenodo.org/records/3985078>) | – |  | 1.188 | 0.470 | – | 0.000 |
 | GB | United Kingdom | 0.000 | 0.900 | industry association | 0.900 | [British Hydropower Association manifesto 2024](<https://british-hydro.org/wp-content/uploads/2024/01/BHA-Manifesto-1.pdf>) | 0.000 | – | – | 0.000 |
 | RS | Serbia | 0.000 | 0.646 | [ENTSO-E PECD](<https://zenodo.org/records/3985078>) | – |  | 0.646 | 0.651 | – | 0.646 |
+| MK | North Macedonia | – | 0.594 | [national share](<https://serbia-energy.eu/north-macedonia-faces-critically-low-hydropower-reserves-amid-prolonged-drought/>) | – |  | 1.188 | 0.470 | – | 0.000 |
+| ME | Montenegro | – | 0.505 | [highest stored](<https://transparency.entsoe.eu/generation/r2/waterReservoirsAndHydroStoragePlants/show>) | – |  | 1.778 | 0.505 | – | 0.003 |
 | DE | Germany | 0.300 | 0.258 | [ENTSO-E PECD](<https://zenodo.org/records/3985078>) | – |  | 0.258 | – | 0.081 | 0.000 |
 | CZ | Czechia | 1.500 | 0.202 | [Quaranta et al. technical](<https://doi.org/10.1016/j.est.2024.114431>) | – |  | 0.002 | – | 0.202 | 0.000 |
 | PL | Poland | 1.600 | 0.065 | [Quaranta et al. technical](<https://doi.org/10.1016/j.est.2024.114431>) | – |  | 0.001 | – | 0.065 | 0.001 |
@@ -107,12 +109,12 @@ All values in TWh. Links go to the source document; the full table is in [the no
 
 | Source | Used for | Terms |
 |---|---|---|
-| [ENTSO-E PECD hydro capacities](https://zenodo.org/records/3985078) (De Felice, 2020) | `data/raw/pecd_storage_GWh.csv`; BA, DE, GR, RS, ME, MK | CC BY 4.0 |
+| [ENTSO-E PECD hydro capacities](https://zenodo.org/records/3985078) (De Felice, 2020) | `data/raw/pecd_storage_GWh.csv`; BA, DE, GR, RS | CC BY 4.0 |
 | [Quaranta et al. (2024)](https://doi.org/10.1016/j.est.2024.114431) | `data/manual/quaranta2024_storage.csv`; 10 countries with little reservoir capacity | CC BY 4.0 (open access) |
 | [JRC hydro-power-database](https://github.com/energy-modelling-toolkit/hydro-power-database) | `data/raw/jrc-hydro-power-plant-database.csv`; comparison only | CC BY 4.0 |
 | [PyPSA-Eur](https://github.com/PyPSA/pypsa-eur) `data/hydro_capacities.csv` | `data/raw/pypsa-eur_hydro_capacities.csv`; the other columns of the result | CC BY 4.0 |
-| [ENTSO-E Transparency Platform](https://transparency.entsoe.eu/), 16.1.D | `data/raw/entsoe_stored_energy_weekly.csv`; the highest weekly value of AL, BG, HR, RO | Released by the TSOs under an [open data licence](https://www.entsoe.eu/news/2019/02/01/tsos-increase-number-of-open-data-available-through-entso-e-s-transparency-platform/) (2019); the licence text was not reachable to confirm the terms |
-| National operators, statistics offices, BHA, Terna | `data/manual/national_storage.csv`, `data/manual/storage_choices.csv`; one figure per country | Single published figures, each cited with its document |
+| [ENTSO-E Transparency Platform](https://transparency.entsoe.eu/), 16.1.D | `data/raw/entsoe_stored_energy_weekly.csv`; the highest weekly value of AL, BG, HR, ME, RO, and the stored energy divided by a filling percentage for IT and MK | Released by the TSOs under an [open data licence](https://www.entsoe.eu/news/2019/02/01/tsos-increase-number-of-open-data-available-through-entso-e-s-transparency-platform/) (2019); the licence text was not reachable to confirm the terms |
+| National operators, statistics offices, BHA, Terna, ESM, EPCG | `data/manual/national_storage.csv`, `data/manual/storage_choices.csv`; one figure per country | Single published figures, each cited with its document |
 
 ## Contents
 

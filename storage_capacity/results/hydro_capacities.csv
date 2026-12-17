@@ -1,4 +1,4 @@
-# E_store[TWh]: recommended values (see E_store_source), from https://github.com/LTBK23/hydro_overview_for_PyPSA-Eur/tree/v1.2/storage_capacity
+# E_store[TWh]: recommended values (see E_store_source), from https://github.com/LTBK23/hydro_overview_for_PyPSA-Eur/tree/v1.3/storage_capacity
 # The other columns are unchanged from PyPSA-Eur data/hydro_capacities.csv, commit 109fec0.
 Country,p_nom_discharge[GW],p_nom_store[GW],E_store[TWh],InflowHourlyAvg[GWh],E_store_source
 AT,13.08,3.8,3.266,4.02,"E-Control, Statistikbroschüre 2025, p. 10 https://www.e-control.at/documents/1785851/1811582/E-Control-Statistikbroschuere-2025-barrierefrei.pdf"
@@ -32,5 +32,5 @@ ES,18.55,2.75,18.526,2.61,REE hydroelectric reserves (annual + hyperannual reser
 SE,16.41,0.1,33.7,7.8,Energiföretagen weekly reservoir report https://www.energiforetagen.se/4a5642/globalassets/energiforetagen/statistik/kraftlaget/aktuellt-magasinslage-sverige-veckorapport.pdf
 CH,13.3,4.03,8.895,4.29,BFE weekly report on reservoir content https://pubdb.bfe.admin.ch/de/publication/download/12445
 AL,-,-,1.522,-,"highest weekly stored energy, ENTSO-E Transparency 16.1.D https://transparency.entsoe.eu/generation/r2/waterReservoirsAndHydroStoragePlants/show"
-ME,-,-,1.778,-,"ENTSO-E PECD hydro capacities, reservoir https://zenodo.org/records/3985078"
-MK,-,-,1.188,-,"ENTSO-E PECD hydro capacities, reservoir https://zenodo.org/records/3985078"
+ME,-,-,0.505,-,"highest weekly stored energy, ENTSO-E Transparency 16.1.D https://transparency.entsoe.eu/generation/r2/waterReservoirsAndHydroStoragePlants/show"
+MK,-,-,0.594,-,"ENTSO-E stored energy divided by the ESM filling percentage, ESM data reported by Serbia Energy, 6 November 2025 https://serbia-energy.eu/north-macedonia-faces-critically-low-hydropower-reserves-amid-prolonged-drought/"
