@@ -10,3 +10,10 @@ This repository is split into two parts. Each part delivers the necessary backgr
 Part 1 sets how large the reservoirs are; part 2 sets how full they are at the start and end of an optimisation. Part 2 does not depend on part 1: PyPSA-Eur uses the fraction, which applies to whatever reservoir size the model has. `hydro_reservoir_level` does not exist in PyPSA-Eur yet.
 
 Start with the README in each folder.
+
+## Versions
+
+| Tag | Changes |
+|---|---|
+| [v1.0](https://github.com/LTBK23/hydro_overview_for_PyPSA-Eur/tree/v1.0) | First version, referenced in [PyPSA-Eur #1718](https://github.com/PyPSA/pypsa-eur/issues/1718) and [#2489](https://github.com/PyPSA/pypsa-eur/issues/2489). |
+| [v1.1](https://github.com/LTBK23/hydro_overview_for_PyPSA-Eur/tree/v1.1) | Part 2: the filling levels of Spain come from Energy-Charts (ENTSO-E) instead of REE, because REE's terms of use do not allow redistribution or commercial use. REE's raw data is no longer included. See [filling_levels/README.md](filling_levels/README.md#spain-ree-replaced-by-energy-charts-v11). Part 1 is unchanged. |

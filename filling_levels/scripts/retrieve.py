@@ -8,7 +8,6 @@ Run:
 Files written:
     nve_filling_weekly.csv               NVE reservoir statistics, Norway, weekly
     bfe_filling_weekly.csv               BFE reservoir content, Switzerland, weekly
-    ree_reserves_monthly.csv             REE hydroelectric reserves, Spain, monthly
     rte_water_reserves_weekly.csv        RTE water reserves, France, weekly (only to check the Energy-Charts series)
     energy_charts_stored_energy.csv      Energy-Charts (Fraunhofer ISE) stored energy from ENTSO-E,
                                          weekly or daily, every country it publishes
@@ -17,6 +16,10 @@ Files written:
 
 The filling level series are always downloaded again. The PyPSA-Eur and PECD files are not downloaded
 again if they already exist (use --refresh). scripts/build_filling_levels.py turns them into filling levels.
+
+Not downloaded: REE's hydroelectric reserves for Spain. REE's terms of use allow its data for
+information only, not for commercial use, and do not allow redistribution, so v1.1 takes Spain from
+Energy-Charts instead (see README).
 
 Not downloaded here: entsoe_stored_energy_weekly.csv (ENTSO-E Transparency 16.1.D, needs a token). It is
 a copy of ../storage_capacity/data/raw/entsoe_stored_energy_weekly.csv and is only used to compare the
@@ -109,18 +112,11 @@ def retrieve_pecd(out_dir: Path, refresh: bool):
 
 NVE_URL = "https://biapi.nve.no/magasinstatistikk/api/Magasinstatistikk/HentOffentligData"
 BFE_URL = "https://www.uvek-gis.admin.ch/BFE/ogd/17/ogd17_fuellungsgrad_speicherseen.csv"
-REE_URL = (
-    "https://apidatos.ree.es/en/datos/generacion/reservas-hidroelectricas"
-    "?start_date={year}-01-01T00:00&end_date={year}-12-31T23:59&time_trunc=month"
-)
 RTE_URL = "https://analysesetdonnees.rte-france.com/system/files/graphDownloads/RTE_PAD_water_reserves.csv"
 ENERGY_CHARTS_URL = "https://energy-charts.info/charts/filling_level/data/{code}/year_storage.json"
-# REE values are dated at the end of the month, so December 2009 gives the level on 1 January 2010
-REE_FIRST_YEAR = 2009
 FILLING_FILES = {
     "NO": "nve_filling_weekly.csv",
     "CH": "bfe_filling_weekly.csv",
-    "ES": "ree_reserves_monthly.csv",
     "FR": "rte_water_reserves_weekly.csv",
     "energy_charts": "energy_charts_stored_energy.csv",
 }
@@ -149,26 +145,6 @@ def retrieve_bfe(out_dir: Path):
     }).sort_values("date")
     df.to_csv(out_dir / FILLING_FILES["CH"], index=False)
     print("downloaded BFE:", len(df), "weeks")
-
-
-def retrieve_ree(out_dir: Path):
-    """Spain: stored energy (TWh) and filling level of all reservoirs ("Total"), monthly, dated at the month end."""
-    rows = []
-    for year in range(REE_FIRST_YEAR, pd.Timestamp.today().year + 1):
-        included = json.loads(download(REE_URL.format(year=year)))["included"]
-        total = next(i for i in included if i["attributes"]["title"].startswith("Total"))
-        rows += total["attributes"]["values"]
-        time.sleep(PAUSE_BETWEEN_REQUESTS_S)
-    df = pd.DataFrame(rows)
-    # local date of the first day of the month (the time zone offset changes with summer time)
-    date = pd.to_datetime(df["datetime"].str[:10]) + pd.offsets.MonthEnd(0)
-    df = pd.DataFrame({
-        "date": date.dt.date,
-        "stored_TWh": df["value"] / 1e6,  # the API reports MWh
-        "fill": df["percentage"],
-    }).sort_values("date")
-    df.to_csv(out_dir / FILLING_FILES["ES"], index=False)
-    print("downloaded REE:", len(df), "months")
 
 
 def retrieve_rte(out_dir: Path):
@@ -218,7 +194,6 @@ def retrieve_energy_charts(out_dir: Path):
 def retrieve_filling_levels(out_dir: Path):
     retrieve_nve(out_dir)
     retrieve_bfe(out_dir)
-    retrieve_ree(out_dir)
     retrieve_rte(out_dir)
     retrieve_energy_charts(out_dir)
 

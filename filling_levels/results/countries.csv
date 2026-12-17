@@ -1,7 +1,7 @@
 country,name,status,source,capacity_TWh,capacity_basis,pypsa_eur_file_TWh,reason
 NO,Norway,included,NVE,87.4376,national,84.4000,
 SE,Sweden,included,Energy-Charts (ENTSO-E),33.7000,national,33.8000,
-ES,Spain,included,REE,18.5256,national,18.4000,
+ES,Spain,included,Energy-Charts (ENTSO-E),18.5256,national,18.4000,
 RO,Romania,included,Energy-Charts (ENTSO-E),2.8500,peak,12.1000,
 FR,France,included,Energy-Charts (ENTSO-E),3.5910,national,9.8000,
 CH,Switzerland,included,BFE,8.8950,national,8.4000,

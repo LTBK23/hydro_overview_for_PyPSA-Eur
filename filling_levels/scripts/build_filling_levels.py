@@ -5,7 +5,7 @@ Run:
 
 Inputs (all in data/raw, written by `python scripts/retrieve.py`, except
 entsoe_stored_energy_weekly.csv, a copy from ../storage_capacity, only to compare the Swiss series):
-    nve_filling_weekly.csv, bfe_filling_weekly.csv, ree_reserves_monthly.csv,
+    nve_filling_weekly.csv, bfe_filling_weekly.csv,
     rte_water_reserves_weekly.csv, energy_charts_stored_energy.csv, pecd_storage_GWh.csv,
     pypsa-eur_hydro_capacities.csv, entsoe_stored_energy_weekly.csv
 
@@ -22,10 +22,14 @@ Output:
     results/checks.csv: single published values compared with the series
 
 Filling level series:
-    NO (NVE), CH (BFE) and ES (REE) come from national sources with reported capacity, from 2010.
+    NO (NVE) and CH (BFE) come from national sources with reported capacity, from 2010.
     All others come from Energy-Charts (Fraunhofer ISE), stored energy from ENTSO-E, from 2015,
     weekly for most countries and daily for some (DE). The Energy-Charts series for CH covers only
     the canton of Valais and is not used.
+    Until v1.0, ES came from REE (from 2010). REE's terms of use allow its data for information only,
+    not for commercial use, and do not allow redistribution, so since v1.1 ES comes from Energy-Charts,
+    with the capacity of the same reservoirs published by REE (one figure, as in part 1). The two series differ by
+    0.09 TWh on average (142 weeks compared in v1.0).
 
 Energy-Charts gives stored energy only. The capacity that turns it into a level is, in this order:
     `national`: capacity published nationally for the same reservoirs
@@ -127,16 +131,18 @@ NATIONAL_CAPACITY = {
     "AT": (3.266, "E-Control", ECONTROL_URL),
     # maximum stock of lake-type reservoirs, 3591 GWh; the ENTSO-E series is RTE's own stock series
     "FR": (3.591, "RTE hydraulic stock", RTE_STOCK_URL),
+    # capacity of the hydroelectric reserves (annual + hyperannual), the value of part 1
+    "ES": (18.5256, "REE", REE_URL),
 }
 # the national figure covers the same reservoirs as the ENTSO-E series
-SAME_RESERVOIRS = {"SE", "FI", "PT", "FR"}
+SAME_RESERVOIRS = {"SE", "FI", "PT", "FR", "ES"}
 # capacity of the ENTSO-E series follows from published filling percentages
 USE_NATIONAL_SHARE = {"AT", "IT"}
 
 SECOND_SOURCES = {
     "NO": (ENERGY_CHARTS_SOURCE, ENERGY_CHARTS_PAGE.format(code="NO"), "weekly series"),
     "CH": ("ENTSO-E (data/raw/entsoe_stored_energy_weekly.csv)", ENTSOE_PAGE, "weekly series"),
-    "ES": (ENERGY_CHARTS_SOURCE, ENERGY_CHARTS_PAGE.format(code="ES"), "weekly series"),
+    "ES": ("REE (compared once, data not included)", REE_URL, "monthly series"),
     "SE": ("Energiföretagen", ENERGIFORETAGEN_URL, "weekly report"),
     "FR": ("RTE", RTE_PAGE, "weekly series"),
     "IT": ("Terna monthly report", TERNA_URL, "monthly report"),
@@ -157,14 +163,12 @@ def read_raw(name: str) -> pd.DataFrame:
 
 
 def national_series() -> pd.DataFrame:
-    """NO, CH and ES with filling level, stored energy and capacity (TWh)."""
+    """NO and CH with filling level, stored energy and capacity (TWh)."""
     nve = read_raw("nve_filling_weekly.csv").assign(country="NO", frequency="weekly", source="NVE")
     bfe = read_raw("bfe_filling_weekly.csv")
     bfe = bfe.assign(country="CH", fill=bfe["stored_TWh"] / bfe["capacity_TWh"], frequency="weekly", source="BFE")
-    ree = read_raw("ree_reserves_monthly.csv")
-    ree = ree.assign(country="ES", capacity_TWh=ree["stored_TWh"] / ree["fill"], frequency="monthly", source="REE")
     columns = ["country", "date", "fill", "stored_TWh", "capacity_TWh", "frequency", "source"]
-    return pd.concat([nve[columns], bfe[columns], ree[columns]], ignore_index=True)
+    return pd.concat([nve[columns], bfe[columns]], ignore_index=True)
 
 
 def energy_charts_series() -> dict[str, pd.Series]:
@@ -370,7 +374,6 @@ def source_table(status, checks, agreements) -> pd.DataFrame:
     first_sources = {
         "NO": ("NVE", NVE_URL, "weekly series"),
         "CH": ("BFE", BFE_PAGE, "weekly series"),
-        "ES": ("REE", REE_URL, "monthly series"),
     }
     rows = []
     for item in status:
@@ -419,8 +422,9 @@ def main():
     df = pd.concat([national, others], ignore_index=True).sort_values(["country", "date"])
     checks = national_checks(df)
     agreements = {"FR": series_agreement(used["FR"], rte_stored())}
-    for code in ["NO", "ES"]:
-        agreements[code] = series_agreement(series[code], df[df["country"] == code].set_index("date")["stored_TWh"])
+    agreements["NO"] = series_agreement(series["NO"], df[df["country"] == "NO"].set_index("date")["stored_TWh"])
+    # ES: REE's data is not redistributed (terms of use), so this is the result of the comparison in v1.0
+    agreements["ES"] = "Mean difference 0.09 TWh over 142 values (compared in v1.0)"
     # CH: Energy-Charts covers only the canton of Valais, so compare with the ENTSO-E series instead
     entsoe = read_raw("entsoe_stored_energy_weekly.csv").query("country == 'CH'").set_index("date")["stored_TWh"]
     agreements["CH"] = series_agreement(entsoe, df[df["country"] == "CH"].set_index("date")["stored_TWh"])
@@ -435,7 +439,7 @@ def main():
         "country", "name", "status", "source", "capacity_TWh", "capacity_basis", "pypsa_eur_file_TWh", "reason",
     ])
 
-    # the file for PyPSA-Eur, from 2010 (national series) or 2015 (Energy-Charts)
+    # the file for PyPSA-Eur, from 2010 (NO, CH) or 2015 (Energy-Charts)
     basis = countries.set_index("country")["capacity_basis"]
     model = df.loc[df["date"] >= FIRST_DATE, ["country", "date", "fill", "source"]]
     model["capacity_basis"] = model["country"].map(basis)
