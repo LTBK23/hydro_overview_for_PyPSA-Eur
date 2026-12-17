@@ -179,8 +179,8 @@ SOURCE_BY_BASIS = {
     "highest stored": "highest weekly stored energy, ENTSO-E Transparency 16.1.D "
                       "https://transparency.entsoe.eu/generation/r2/waterReservoirsAndHydroStoragePlants/show",
     "national share": "ENTSO-E stored energy divided by the Terna filling percentage, Terna Rapporto Mensile "
-                      "Dicembre 2025 p. 17 https://www.rinnovabili.it/wp-content/uploads/2026/01/"
-                      "Rapporto_mensile_dicembre_25_8de58e4159b881a.pdf (see data/manual/storage_choices.csv)",
+                      "Dicembre 2025 p. 17 https://download.terna.it/terna/"
+                      "Rapporto_mensile_dicembre_25_8de58e4159b881a.pdf",
 }
 
 
@@ -227,7 +227,7 @@ def write_updated_pypsa_eur_file(table: pd.DataFrame):
     with open(out_file, "w") as f:
         f.write(
             "# E_store[TWh]: recommended values (see E_store_source), from "
-            "https://github.com/LTBK23/hydro_overview_for_PyPSA-Eur/tree/v1.0/storage_capacity\n"
+            "https://github.com/LTBK23/hydro_overview_for_PyPSA-Eur/tree/v1.2/storage_capacity\n"
         )
         f.write("# The other columns are unchanged from PyPSA-Eur data/hydro_capacities.csv, commit 109fec0.\n")
         file.to_csv(f)

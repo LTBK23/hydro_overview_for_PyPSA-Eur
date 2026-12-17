@@ -43,7 +43,7 @@ The notebook runs `scripts/build_table.py`, which writes `results/storage_table.
 For each country the first of these that has a value is used (the rules are in [`scripts/build_table.py`](scripts/build_table.py)):
 
 1. a figure published by the national operator or statistics office, or by an industry association (GB). For ES, REE publishes the stored energy and the filling share each month, so the capacity is stored ÷ share ([`scripts/national_calculations.py`](scripts/national_calculations.py));
-2. a documented manual choice: IT, where [Terna](<https://www.rinnovabili.it/wp-content/uploads/2026/01/Rapporto_mensile_dicembre_25_8de58e4159b881a.pdf>) publishes only the filling percentage, so the capacity is the ENTSO-E stored energy ÷ that percentage (34.1 % at the end of 2025 and 46.0 % at the end of 2024 give 6.53 TWh, see [`scripts/national_calculations.py`](scripts/national_calculations.py)), and HR (highest stored energy);
+2. a documented manual choice: IT, where [Terna](<https://download.terna.it/terna/Rapporto_mensile_dicembre_25_8de58e4159b881a.pdf>) publishes only the filling percentage, so the capacity is the ENTSO-E stored energy ÷ that percentage (34.1 % at the end of 2025 and 46.0 % at the end of 2024 give 6.53 TWh, see [`scripts/national_calculations.py`](scripts/national_calculations.py)), and HR (highest stored energy);
 3. ENTSO-E PECD reservoir storage, if at least 0.05 TWh;
 4. the ENTSO-E figure quoted by Quaranta et al. 2024, if at least 0.05 TWh;
 5. the technical estimate of Quaranta et al. 2024;
@@ -70,7 +70,7 @@ All values in TWh. Links go to the source document; the full table is in [the no
 | SE | Sweden | 33.800 | 33.700 | national operator | 33.700 | [Energiföretagen weekly reservoir report](<https://www.energiforetagen.se/4a5642/globalassets/energiforetagen/statistik/kraftlaget/aktuellt-magasinslage-sverige-veckorapport.pdf>) | 33.247 | 30.694 | 4.968 | 0.000 |
 | ES | Spain | 18.400 | 18.526 | national operator | 18.526 | [REE hydroelectric reserves (annual + hyperannual reservoirs)](<https://apidatos.ree.es/en/datos/generacion/reservas-hidroelectricas?start_date=2026-01-01T00:00&end_date=2026-12-31T23:59&time_trunc=month>) | 11.840 | 15.495 | 9.932 | 4.098 |
 | CH | Switzerland | 8.400 | 8.895 | national operator | 8.895 | [BFE weekly report on reservoir content](<https://pubdb.bfe.admin.ch/de/publication/download/12445>) | 8.155 | 7.600 | – | 1.803 |
-| IT | Italy | 7.900 | 6.526 | [national share](<https://www.rinnovabili.it/wp-content/uploads/2026/01/Rapporto_mensile_dicembre_25_8de58e4159b881a.pdf>) | – |  | 5.649 | 4.409 | 2.077 | 3.092 |
+| IT | Italy | 7.900 | 6.526 | [national share](<https://download.terna.it/terna/Rapporto_mensile_dicembre_25_8de58e4159b881a.pdf>) | – |  | 5.649 | 4.409 | 2.077 | 3.092 |
 | FI | Finland | 5.500 | 5.500 | national operator | 5.500 | [Energiavirasto, Sähkön toimitusvarmuus vuonna 2024, p. 7](<https://energiavirasto.fi/documents/11120570/199565096/S%C3%A4hk%C3%B6n+toimitusvarmuus+vuonna+2024.pdf/8055dc33-bda9-6fef-9210-779360d409f3/S%C3%A4hk%C3%B6n+toimitusvarmuus+vuonna+2024.pdf>) | 5.530 | 4.512 | 0.689 | 0.000 |
 | FR | France | 9.800 | 3.591 | national operator | 3.591 | [RTE hydraulic stock](<https://www.services-rte.com/en/view-data-published-by-rte/hydraulic-stock.html>) | 10.000 | 3.179 | 2.410 | 2.126 |
 | GR | Greece | 2.300 | 3.500 | [ENTSO-E PECD](<https://zenodo.org/records/3985078>) | – |  | 3.500 | 3.060 | 0.639 | 1.855 |
@@ -100,6 +100,19 @@ All values in TWh. Links go to the source document; the full table is in [the no
 | EE | Estonia | 0.000 | – | no reference | – |  | – | – | – | – |
 | NL | Netherlands | 0.000 | – | no reference | – |  | 0.000 | – | – | – |
 | XK | Kosovo | – | – | no reference | – |  | – | – | – | 0.000 |
+
+## Licences
+
+`results/hydro_capacities.csv` holds one figure per country, each with its source in `E_store_source`, and can be redistributed under CC BY 4.0 with these sources named. The two datasets among the sources are openly licensed; the other values are single published figures, cited per country.
+
+| Source | Used for | Terms |
+|---|---|---|
+| [ENTSO-E PECD hydro capacities](https://zenodo.org/records/3985078) (De Felice, 2020) | `data/raw/pecd_storage_GWh.csv`; BA, DE, GR, RS, ME, MK | CC BY 4.0 |
+| [Quaranta et al. (2024)](https://doi.org/10.1016/j.est.2024.114431) | `data/manual/quaranta2024_storage.csv`; 10 countries with little reservoir capacity | CC BY 4.0 (open access) |
+| [JRC hydro-power-database](https://github.com/energy-modelling-toolkit/hydro-power-database) | `data/raw/jrc-hydro-power-plant-database.csv`; comparison only | CC BY 4.0 |
+| [PyPSA-Eur](https://github.com/PyPSA/pypsa-eur) `data/hydro_capacities.csv` | `data/raw/pypsa-eur_hydro_capacities.csv`; the other columns of the result | CC BY 4.0 |
+| [ENTSO-E Transparency Platform](https://transparency.entsoe.eu/), 16.1.D | `data/raw/entsoe_stored_energy_weekly.csv`; the highest weekly value of AL, BG, HR, RO | Released by the TSOs under an [open data licence](https://www.entsoe.eu/news/2019/02/01/tsos-increase-number-of-open-data-available-through-entso-e-s-transparency-platform/) (2019); the licence text was not reachable to confirm the terms |
+| National operators, statistics offices, BHA, Terna | `data/manual/national_storage.csv`, `data/manual/storage_choices.csv`; one figure per country | Single published figures, each cited with its document |
 
 ## Contents
 

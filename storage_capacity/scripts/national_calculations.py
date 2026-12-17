@@ -79,7 +79,7 @@ def spain() -> float:
 # ---------------------------------------------------------------------------------------------------
 
 TERNA_REPORT = ("Terna, Rapporto Mensile sul Sistema Elettrico, Dicembre 2025, p. 17: "
-                "https://www.rinnovabili.it/wp-content/uploads/2026/01/Rapporto_mensile_dicembre_25_8de58e4159b881a.pdf")
+                "https://download.terna.it/terna/Rapporto_mensile_dicembre_25_8de58e4159b881a.pdf")
 # Filling percentage of Italy's reservoirs ("rapporto tra l'invaso e l'invaso massimo") at the end of the month
 TERNA_FILLING_PERCENT = {
     "2025-12-31": 34.1,

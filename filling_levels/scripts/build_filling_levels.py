@@ -78,7 +78,7 @@ RTE_STOCK_URL = "https://www.services-rte.com/en/view-data-published-by-rte/hydr
 ECONTROL_URL = (
     "https://www.e-control.at/documents/1785851/1811582/E-Control-Statistikbroschuere-2025-barrierefrei.pdf"
 )
-TERNA_URL = "https://www.rinnovabili.it/wp-content/uploads/2026/01/Rapporto_mensile_dicembre_25_8de58e4159b881a.pdf"
+TERNA_URL = "https://download.terna.it/terna/Rapporto_mensile_dicembre_25_8de58e4159b881a.pdf"
 BTA_URL = "https://bta.bg/en/news/bulgaria/736708-nek-managed-reservoirs-full-at-nearly-65-of-capacity"
 ZF_URL = (
     "https://www.zf.ro/companii/energie/"
