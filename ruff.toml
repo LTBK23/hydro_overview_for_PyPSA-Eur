@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: Contributors to hydro_overview_for_PyPSA-Eur
+#
+# SPDX-License-Identifier: CC0-1.0
+
+# The lint rules of PyPSA-Eur, except T20: the scripts print their results.
+extend-include = ["*.ipynb"]
+
+[lint]
+select = ["F", "E", "W", "I", "D", "UP", "TID", "B006", "C4", "B904"]
+ignore = [
+    "C408", "E501", "E712", "D100", "D103", "D200", "D202", "D203", "D205", "D212",
+    "D400", "D401", "D404", "D413", "D415", "D417",
+]

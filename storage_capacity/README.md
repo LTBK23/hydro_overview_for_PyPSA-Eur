@@ -30,9 +30,9 @@ The notebook runs `scripts/build_table.py`, which writes `results/storage_table.
 **Downloading all inputs again:**
 
 1. Install the packages: `pip install -r requirements.txt`.
-2. Get an ENTSO-E token (register on the [ENTSO-E Transparency Platform](https://transparency.entsoe.eu/). Put the token in a file `.env` in this folder with the line `ENTSOE_API_KEY=your-token`. `.env` is git-ignored.
-3. Download: `python scripts/retrieve.py --entsoe --refresh`. This replaces the files in `data/raw/`. Without `--refresh`, files that are already there are kept.
-4. Recompute the Spanish and Italian values, which are calculated rather than published (see below): `python scripts/national_calculations.py --write`. Without `--write` it only prints the calculation and compares it with `data/manual/`.
+2. Get an ENTSO-E token (register on the [ENTSO-E Transparency Platform](https://transparency.entsoe.eu/)) and set it: `export ENTSOE_API_KEY=your-token`.
+3. Download: `python scripts/retrieve.py --entsoe`. This replaces the files in `data/raw/`.
+4. Recompute the Spanish, Italian and North Macedonian values, which are calculated rather than published (see below): `python scripts/national_calculations.py --write`. Without `--write` it only prints the calculation and compares it with `data/manual/`.
 5. Run the notebook as above.
 
 
@@ -121,15 +121,15 @@ All values in TWh. Links go to the source document; the full table is in [the no
 | Path | What it is |
 |---|---|
 | `storage_overview.ipynb` | Generates the results: runs `scripts/build_table.py`, then draws the figure and the table (saved with its output) |
-| `scripts/build_table.py` | Picks the recommended value per country and writes `results/storage_table.csv` and `results/hydro_capacities.csv`; the rules are at the top of the file |
+| `scripts/build_table.py` | Picks the recommended value per country and writes `results/storage_table.csv` and `results/hydro_capacities.csv`; the rules are in `choose_recommended` |
 | `scripts/retrieve.py` | Downloads the raw inputs into `data/raw/` |
-| `scripts/national_calculations.py` | Calculates the Spanish (REE) and Italian (Terna + ENTSO-E) storage, which are not published as a capacity, and prints each step |
+| `scripts/national_calculations.py` | Calculates the Spanish (REE), Italian (Terna + ENTSO-E) and North Macedonian (ESM + ENTSO-E) storage, which are not published as a capacity, and prints each step |
 | `data/raw/jrc-hydro-power-plant-database.csv` | [JRC hydro-power-database](https://github.com/energy-modelling-toolkit/hydro-power-database), commit 3e8a837 |
 | `data/raw/pypsa-eur_hydro_capacities.csv` | [PyPSA-Eur](https://github.com/PyPSA/pypsa-eur/blob/109fec071706d18dae71c26484ad27c3a1c654e3/data/hydro_capacities.csv), commit 109fec0 |
 | `data/raw/pecd_storage_GWh.csv` | [ENTSO-E PECD hydro capacities](https://zenodo.org/records/3985078), summed per country and type |
 | `data/raw/entsoe_stored_energy_weekly.csv` | [ENTSO-E Transparency 16.1.D](https://transparency.entsoe.eu/generation/r2/waterReservoirsAndHydroStoragePlants/show), weekly stored energy, Dec 2014 to Nov 2026 |
 | `data/manual/national_storage.csv` | National and industry figures, each with the link to the document |
-| `data/manual/storage_choices.csv` | Two documented choices with source and calculation: IT (ENTSO-E stored energy ÷ Terna filling %) and HR (highest stored) |
+| `data/manual/storage_choices.csv` | Four documented choices with source and calculation: IT and MK (ENTSO-E stored energy ÷ Terna or ESM filling %), HR and ME (highest stored) |
 | `data/manual/entsoe_peak_overrides.csv` | MK: a reporting error in the ENTSO-E series removed |
 | `data/manual/quaranta2024_storage.csv` | [Quaranta et al. 2024](https://doi.org/10.1016/j.est.2024.114431), technical estimate and the ENTSO-E figure they quote |
 | `results/storage_table.csv` | All sources and the recommended value per country |

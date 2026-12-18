@@ -1,6 +1,6 @@
 # Part 2: Hydro reservoir filling levels for PyPSA-Eur
 
-This folder is self-contained: It does not use anything from [`../storage_capacity/`](../storage_capacity/) (part 1). Some raw files are copies of those in part 1, so each part can be reproduced and reviewed on its own. All commands below should be run from this folder.
+This folder is self-contained: it does not use anything from [`../storage_capacity/`](../storage_capacity/) (part 1). Some raw files are copies of those in part 1, so each part can be reproduced and reviewed on its own. All commands below should be run from this folder.
 
 This part provides the input for a new PyPSA-Eur option, `solving: options: hydro_reservoir_level`, which sets the filling level of the hydro reservoirs at the start and end of an optimisation. The option does not exist in PyPSA-Eur yet. With `average` (mean level on that day of the year over all years) and `historical` (level on the exact date, for hindcasts), it reads [`results/hydro_filling_levels.csv`](results/hydro_filling_levels.csv). That file has one series per country with the columns `country`, `date`, `fill` (0–1), `source`, `capacity_basis`, `stored_TWh` and `capacity_TWh`, where `fill = stored_TWh / capacity_TWh`. PyPSA-Eur only reads `fill`.
 
@@ -21,13 +21,8 @@ python scripts/build_filling_levels.py      # writes results/
 
 - **NO, CH:** national series with their own capacity, from 2010. [NVE](https://biapi.nve.no/magasinstatistikk/api/Magasinstatistikk/HentOffentligData) (weekly), [BFE](https://ckan.opendata.swiss/perma/ogd17@bundesamt-fur-energie-bfe) (weekly).
 - **All others:** stored energy from ENTSO-E as republished by [Energy-Charts](https://energy-charts.info/charts/filling_level/chart.htm?l=en&c=AT) (Fraunhofer ISE), from 2015, weekly (DE daily). It is the same stored energy as ENTSO-E Transparency 16.1.D, dated one day later (Sunday instead of Saturday). Energy-Charts also has DE, which the ENTSO-E download does not. The Energy-Charts series for CH covers only the canton of Valais and is not used.
+- **ES:** [REE](https://www.ree.es/en/datos/apidata) publishes a monthly series of its own, but its [legal notice](https://www.ree.es/en/legal-notice-privacy-policy) allows the data for information only, not for commercial use or redistribution, which does not fit a file redistributed with PyPSA-Eur under CC BY 4.0. Spain therefore comes from Energy-Charts like the other countries, and REE is used only for the capacity of the same reservoirs (18.53 TWh, as in part 1). A one-off comparison found a mean difference of 0.09 TWh between the two series (142 weeks).
 - A series is left out if its highest value is below 0.5 TWh, it covers fewer than 8 years, or it jumps by more than half its median in one week (except known short dips in DE).
-
-### Spain: REE replaced by Energy-Charts (v1.1)
-
-Up to [v1.0](https://github.com/LTBK23/hydro_overview_for_PyPSA-Eur/tree/v1.0), the series for Spain came from [REE](https://www.ree.es/en/datos/apidata) (monthly, from 2010), and its raw data was part of this repository. REE's [legal notice](https://www.ree.es/en/legal-notice-privacy-policy) allows its data for information only, not for commercial use, and does not allow reproduction or redistribution without written permission. That does not fit a file that is redistributed with PyPSA-Eur under CC BY 4.0. Since v1.1, Spain therefore comes from Energy-Charts (ENTSO-E) like most other countries (weekly, from 2015), and REE's raw data is no longer included or downloaded.
-
-REE is still used for one figure: the capacity of the same reservoirs, 18.53 TWh, the value of part 1, which turns the Energy-Charts stored energy into a level. In v1.0, the two series differed by 0.09 TWh on average (142 weeks compared). The mean level on 1 January is 46 % instead of 48 %, on 1 April 60 % instead of 63 %, and on 1 July 61 % instead of 63 %. All other countries are unchanged.
 
 ## Licences
 
@@ -87,7 +82,7 @@ These 15 countries hold 195.5 of the 207.6 TWh of `E_store` in PyPSA-Eur's `data
 | `data/raw/energy_charts_stored_energy.csv` | [Energy-Charts](https://energy-charts.info/charts/filling_level/chart.htm?l=en&c=AT) stored energy (ENTSO-E) of every country it publishes |
 | `data/raw/rte_water_reserves_weekly.csv` | [RTE](https://analysesetdonnees.rte-france.com/en/generation/hydropower) weekly water reserves, FR, to check the Energy-Charts series |
 | `data/raw/pecd_storage_GWh.csv` | [ENTSO-E PECD hydro capacities](https://zenodo.org/records/3985078), summed per country and type; capacity basis `ENTSO-E` |
-| `data/raw/pypsa-eur_hydro_capacities.csv` | [PyPSA-Eur](https://github.com/PyPSA/pypsa-eur/blob/109fec071706d18dae71c26484ad27c3a1c654e3/data/hydro_capacities.csv), commit 109fec0; only for the coverage figure above |
+| `data/raw/pypsa-eur_hydro_capacities.csv` | [PyPSA-Eur](https://github.com/PyPSA/pypsa-eur/blob/109fec071706d18dae71c26484ad27c3a1c654e3/data/hydro_capacities.csv), commit 109fec0; only for the share of `E_store` covered (see Results) |
 | `data/raw/entsoe_stored_energy_weekly.csv` | [ENTSO-E Transparency 16.1.D](https://transparency.entsoe.eu/generation/r2/waterReservoirsAndHydroStoragePlants/show), weekly stored energy; copy from part 1 (download needs a token), only to compare the Swiss series |
 | `results/hydro_filling_levels.csv` | Filling level series per country, the input file of the proposed PyPSA-Eur option `hydro_reservoir_level` (`average`, `historical`) |
 | `results/levels_1jan.csv`, `levels_1apr.csv`, `levels_1jul.csv` | Level on 1 January, 1 April and 1 July per country and year |
